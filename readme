@@ -1,0 +1,110 @@
+# Devanshi Chaudhary — Freelance Web Developer (Portfolio)
+
+A polished, responsive personal portfolio built with HTML, Tailwind CSS and vanilla JavaScript. Features a hero section, tech stack, project cards, testimonials, contact CTA, and an AI-powered contact modal that can draft professional emails.
+
+## Demo
+- Open `index.html` in a browser (see Getting started).
+- Live demo: (replace with your hosted URL)
+
+## Key Features
+- Responsive single-page layout (mobile-first)
+- Hero with gradient text and profile image
+- About, Tech, Projects, Testimonials, Contact sections
+- Project cards with links for GitHub & live demos
+- Sticky header with smooth scroll and mobile fullscreen menu
+- Glassmorphism UI, gradient accents and custom scrollbars
+- AI Contact Modal: drafts professional email text and populates a mailto link (requires configuring an API or proxy)
+- Accessibility considerations: focus states and readable contrast
+
+## Tech Stack
+- HTML5
+- Tailwind CSS (CDN)
+- Vanilla JavaScript
+- Lucide icons
+- Google Fonts (Inter)
+
+## Getting started
+
+Prerequisites
+- Modern web browser
+- Node.js for local static servers
+
+Clone the repo:
+```bash
+git clone <repo-url>
+cd <repo-folder>
+```
+
+Run locally
+- Open `index.html` directly (double-click) — works for static content.
+- Or run a simple local server for proper routing:
+    - Python 3:
+        ```bash
+        python -m http.server 8000
+        ```
+        Then open http://localhost:8000
+    - Node (http-server):
+        ```bash
+        npx http-server .
+        ```
+
+## Project structure (as in repository)
+- index.html
+- /css (optional custom CSS if extracted)
+    - styles.css
+- /js (optional split)
+    - main.js (JS is inline in the provided HTML)
+- /assets
+    - images, icons, fonts
+
+## AI Contact Modal — Setup & Security
+The portfolio includes a modal that drafts email text via a generative model. The provided code uses a direct browser fetch and expects an API key in `callGeminiAPI`:
+
+- Do NOT expose production API keys in client-side code. Instead:
+    - Create a serverless function or small proxy (Netlify Functions, Vercel Serverless, or your own backend) that holds the API key and forwards requests.
+    - The frontend should call your serverless endpoint (e.g., `/api/draft`) which calls the generative API securely.
+
+Example recommended proxy flow:
+1. Frontend POSTs user prompt to `/api/draft`.
+2. Serverless function adds the secret API key and forwards to the generative API.
+3. Function returns the draft text to the browser.
+
+If you test locally and accept the risk, set the API key in the JS file (not recommended):
+```js
+const apiKey = "YOUR_API_KEY"; // For quick tests only
+```
+
+## Customization
+- Update text sections and meta/title in `index.html`.
+- Replace profile image src / placeholders with your own images.
+- Edit projects: replace placeholders with real screenshots, descriptions, GitHub and live links.
+- Update resume link in header and hero to point to your resume.
+- Modify Tailwind classes to change layout/spacing and colors.
+
+## Deployment
+- GitHub Pages: push to `main` and enable Pages, or build via gh-pages.
+- Vercel / Netlify: connect repo and deploy (recommended for serverless functions).
+- Any static host (S3, Firebase Hosting, etc.) works for the static site; use serverless proxy for AI features.
+
+## Accessibility & Performance Tips
+- Optimize images (use next-gen formats or properly sized images).
+- Avoid embedding API keys in the frontend.
+- Minify and split JS/CSS for faster loads if you extract assets.
+- Add ARIA attributes for interactive elements where needed.
+
+## Contributing
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/your-change`
+3. Commit changes: `git commit -m "Describe change"`
+4. Push and open a pull request
+
+## License
+Choose a license (e.g., MIT) and add a LICENSE file. Example:
+```
+MIT License
+```
+
+## Contact
+Devanshi Chaudhary — devanshichaudhary4162@gmail.com  
+GitHub: https://github.com/devanshi-chaudhary-git  
+LinkedIn: https://www.linkedin.com/in/devanshi-chaudhary-b9b56b20a/

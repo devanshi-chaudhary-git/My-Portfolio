@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devanshi Chaudhary - Freelance Web Developer</title>
+    
+    <!-- Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons --><script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts (Inter) --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030303; /* Deep black background */
+            color: #E2E8F0; /* Light gray text */
+        }
+
+        /* Glassmorphism Card Effect */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6); /* Semi-transparent dark blue/black */
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(to right, #38bdf8, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom scrollbar for webkit browsers */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030303;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #1e293b;
+            border-radius: 10px;
+            border: 2px solid #030303;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background-color: #334155;
+        }
+
+        /* Sticky nav background on scroll */
+        .nav-scrolled {
+            background: rgba(3, 3, 3, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom-width: 1px;
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animation class to be added by JS */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile menu open state */
+        .menu-open {
+            transform: translateY(0%);
+            opacity: 1;
+        }
+
+        /* AI Contact Modal Styles */
+        #ai-contact-modal {
+            transition: opacity 0.3s ease-in-out;
+        }
+        #modal-content {
+            transition: transform 0.3s ease-in-out;
+            max-width: 500px;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    
+    <!-- ======================= --><!-- HEADER & NAVIGATION     --><!-- ======================= --><header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            
+            <!-- Logo / Name --><a href="#" class="text-2xl font-bold gradient-text">
+                Devanshi.
+            </a>
+
+            
+            <!-- Desktop Navigation --><div class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="text-slate-300 hover:text-white transition-colors duration-300">About</a>
+                <a href="#tech" class="text-slate-300 hover:text-white transition-colors duration-300">Tech</a>
+                <a href="#projects" class="text-slate-300 hover:text-white transition-colors duration-300">Projects</a>
+                <a href="#contact" class="text-slate-300 hover:text-white transition-colors duration-300">Contact</a>
+                <a href="#" id="hire-me-btn" class="bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-medium px-5 py-2.5 rounded-lg shadow-lg hover:from-sky-600 hover:to-indigo-600 transition-all duration-300 transform hover:scale-105">
+                    Hire Me
+                </a>
+            </div>
+
+            
+            <!-- Mobile Menu Button --><button id="mobile-menu-btn" class="md:hidden z-50 text-white">
+                <i data-lucide="menu" class="w-6 h-6" id="menu-icon-open"></i>
+                <i data-lucide="x" class="w-6 h-6 hidden" id="menu-icon-close"></i>
+            </button>
+        </nav>
+
+        
+        <!-- Mobile Menu (Fullscreen) --><div id="mobile-menu" class="md:hidden fixed top-0 left-0 w-full h-screen bg-black bg-opacity-90 backdrop-blur-lg flex flex-col justify-center items-center space-y-8 transform -translate-y-full opacity-0 transition-all duration-500 ease-in-out z-40">
+            <a href="#about" class="text-slate-300 hover:text-white transition-colors duration-300 text-2xl font-medium mobile-nav-link">About</a>
+            <a href="#tech" class="text-slate-300 hover:text-white transition-colors duration-300 text-2xl font-medium mobile-nav-link">Tech</a>
+            <a href="#projects" class="text-slate-300 hover:text-white transition-colors duration-300 text-2xl font-medium mobile-nav-link">Projects</a>
+            <a href="#contact" class="text-slate-300 hover:text-white transition-colors duration-300 text-2xl font-medium mobile-nav-link">Contact</a>
+            <a href="#" id="mobile-hire-me-btn" class="bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-medium px-8 py-4 rounded-lg shadow-lg hover:from-sky-600 hover:to-indigo-600 transition-all duration-300 transform hover:scale-105 text-xl mobile-nav-link">
+                Hire Me
+            </a>
+            <a href="https://profile.indeed.com/p/devanshic-z8192lz" target="_blank" rel="noopener noreferrer" class="bg-slate-800 text-slate-300 border border-slate-700 font-medium px-8 py-4 rounded-lg shadow-lg hover:bg-slate-700 hover:text-white transition-all duration-300 transform hover:scale-105 text-xl">
+                View Resume
+            </a>
+        </div>
+    </header>
+
+    
+    <main class="max-w-7xl mx-auto px-6">
+
+        
+        <!-- ======================= --><!-- HERO SECTION            --><!-- ======================= --><section id="hero" class="min-h-screen flex flex-col-reverse lg:flex-row items-center justify-center lg:justify-between pt-32 pb-16 lg:pt-0">
+            
+            <!-- Hero Text Content --><div class="lg:w-2/3 text-center lg:text-left mt-12 lg:mt-0 fade-in-section is-visible">
+                <span class="text-sky-400 font-semibold text-lg">Hello, I'm Devanshi Chaudhary</span>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-black text-white mt-4 mb-6 leading-tight">
+                    Freelance<br><span class="gradient-text">Web Developer</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto lg:mx-0 mb-10">
+                    I build exceptional, high-quality websites and applications. Specializing in Frontend & MERN Stack to help brands go live, one pixel at a time.
+                </p>
+                
+                
+                <!-- Call to Action Buttons --><div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="#" id="get-in-touch-btn" class="bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-bold text-lg px-8 py-4 rounded-lg shadow-lg hover:from-sky-600 hover:to-indigo-600 transition-all duration-300 transform hover:scale-105 text-center">
+                        Get in Touch
+                    </a>
+                    <a href="https://profile.indeed.com/p/devanshic-z8192lz" target="_blank" rel="noopener noreferrer" class="bg-slate-800 text-slate-300 border border-slate-700 font-bold text-lg px-8 py-4 rounded-lg shadow-lg hover:bg-slate-700 hover:text-white transition-all duration-300 transform hover:scale-105 text-center">
+                        View Resume
+                    </a>
+                </div>
+
+                
+                <!-- Social Links --><div class="mt-12 flex justify-center lg:justify-start space-x-6">
+                    <a href="https://github.com/devanshi-chaudhary-git" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white transition-colors duration-300" title="GitHub">
+                        <i data-lucide="github" class="w-7 h-7"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/devanshi-chaudhary-b9b56b20a/" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white transition-colors duration-300" title="LinkedIn">
+                        <i data-lucide="linkedin" class="w-7 h-7"></i>
+                    </a>
+                    
+                </div>
+            </div>
+
+            
+            <!-- Hero Image (Your Photo in the circle) --><div class="w-2/3 sm:w-1/2 lg:w-1/3 flex-shrink-0 fade-in-section is-visible flex justify-center items-center">
+                <img src="data:image/png;base64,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_8e8581.png" alt="Devanshi Chaudhary" class="rounded-full border-8 border-slate-800 shadow-2xl mx-auto w-64 h-64 object-cover"
+                     onerror="this.onerror=null; this.src='https://placehold.co/400x400/030303/a78bfa?text=Devanshi';">
+            </div>
+        </section>
+
+        
+        <!-- ======================= --><!-- ABOUT ME SECTION        --><!-- ======================= --><section id="about" class="py-24 lg:py-32 fade-in-section">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- About Image (Generic Coding Image) --><div class="w-full">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w1NjYyMjl8MHwxfHNlYXJjaHwzfHxjb2Rpbmd8ZW58MHx8fHwxNzI5NzUwMDk2fDA&ixlib=rb-4.0.3&q=80&w=1080" alt="Abstract coding illustration" class="rounded-2xl shadow-2xl aspect-video object-cover"
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/1e293b/38bdf8?text=About+Me';">
+                </div>
+                
+                <!-- About Text --><div>
+                    <span class="text-sky-400 font-semibold text-lg">A Bit About Me</span>
+                    <h2 class="text-4xl lg:text-5xl font-bold text-white mt-4 mb-6">Who I Am</h2>
+                    <p class="text-lg text-slate-300 mb-6">
+                        I'm a full-stack developer with a passion for creating beautiful, functional, and user-centric digital experiences. My curiosity drives me to constantly learn new technologies and build real things.
+                    </p>
+                    <p class="text-lg text-slate-300 mb-8">
+                        From a simple idea to a fully deployed MERN stack application, I love the entire process of bringing digital products to life. I thrive on challenges, solving complex problems, and writing clean, efficient code. When I'm not coding, I'm probably exploring new design trends or learning about cloud services.
+                    </p>
+                    <a href="#" id="about-email-btn" class="bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-medium px-6 py-3 rounded-lg shadow-lg hover:from-sky-600 hover:to-indigo-600 transition-all duration-300 transform hover:scale-105">
+                        Send Me an Email
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        
+        <!-- ======================= --><!-- TECH STACK SECTION      --><!-- ======================= --><section id="tech" class="py-24 lg:py-32 fade-in-section">
+            <div class="text-center">
+                <span class="text-sky-400 font-semibold text-lg">My Toolbelt</span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-white mt-4 mb-16">Core Technologies</h2>
+            </div>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6 lg:gap-8">
+                
+                <!-- Tech Item --><div class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:border-sky-500">
+                    <img src="https://placehold.co/80x80/ffffff/000000?text=React" alt="React" class="w-16 h-16 mb-4 rounded-full" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/80x80/ffffff/000000?text=React';">
+                    <h3 class="text-xl font-semibold text-white">React</h3>
+                </div>
+                
+                
+                <!-- Tech Item --><div class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:border-sky-500">
+                    <img src="https://placehold.co/80x80/ffffff/000000?text=Node" alt="Node.js" class="w-16 h-16 mb-4 rounded-full"
+                         onerror="this.onerror=null; this.src='https://placehold.co/80x80/ffffff/000000?text=Node';">
+                    <h3 class="text-xl font-semibold text-white">Node.js</h3>
+                </div>
+
+                
+                <!-- Tech Item --><div class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:border-sky-500">
+                    <img src="https://placehold.co/80x80/ffffff/000000?text=Mongo" alt="MongoDB" class="w-16 h-16 mb-4 rounded-full"
+                         onerror="this.onerror=null; this.src='https://placehold.co/80x80/ffffff/000000?text=Mongo';">
+                    <h3 class="text-xl font-semibold text-white">MongoDB</h3>
+                </div>
+
+                
+                <!-- Tech Item --><div class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:border-sky-500">
+                    <img src="https://placehold.co/80x80/ffffff/000000?text=JS" alt="JavaScript" class="w-16 h-16 mb-4 rounded-full"
+                         onerror="this.onerror=null; this.src='https://placehold.co/80x80/ffffff/000000?text=JS';">
+                    <h3 class="text-xl font-semibold text-white">JavaScript</h3>
+                </div>
+
+                
+                <!-- Tech Item --><div class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:border-sky-500">
+                    <img src="https://placehold.co/80x80/ffffff/000000?text=Tailwind" alt="Tailwind CSS" class="w-16 h-16 mb-4 rounded-full"
+                         onerror="this.onerror=null; this.src='https://placehold.co/80x80/ffffff/000000?text=Tailwind';">
+                    <h3 class="text-xl font-semibold text-white">Tailwind CSS</h3>
+                </div>
+                
+                
+                <!-- Tech Item --><div class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:border-sky-500">
+                    <img src="https://placehold.co/80x80/ffffff/000000?text=HTML" alt="HTML5" class="w-16 h-16 mb-4 rounded-full"
+                         onerror="this.onerror=null; this.src='https://placehold.co/80x80/ffffff/000000?text=HTML';">
+                    <h3 class="text-xl font-semibold text-white">HTML5</h3>
+                </div>
+                 <div class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:border-sky-500">
+                    <img src="https://placehold.co/80x80/ffffff/000000?text=CSS" alt="CSS3" class="w-16 h-16 mb-4 rounded-full"
+                         onerror="this.onerror=null; this.src='https://placehold.co/80x80/ffffff/000000?text=CSS';">
+                    <h3 class="text-xl font-semibold text-white">CSS3</h3>
+                </div>
+                 <div class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:border-sky-500">
+                    <img src="https://placehold.co/80x80/ffffff/000000?text=Python" alt="Python" class="w-16 h-16 mb-4 rounded-full"
+                         onerror="this.onerror=null; this.src='https://placehold.co/80x80/ffffff/000000?text=Python';">
+                    <h3 class="text-xl font-semibold text-white">Python</h3>
+                </div>
+                 <div class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:border-sky-500">
+                    <img src="https://placehold.co/80x80/ffffff/000000?text=AWS" alt="AWS" class="w-16 h-16 mb-4 rounded-full"
+                         onerror="this.onerror=null; this.src='https://placehold.co/80x80/ffffff/000000?text=AWS';">
+                    <h3 class="text-xl font-semibold text-white">AWS</h3>
+                </div>
+                 <div class="glass-card p-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 transform hover:-translate-y-2 hover:shadow-2xl hover:border-sky-500">
+                    <img src="https://placehold.co/80x80/ffffff/000000?text=Git" alt="Git" class="w-16 h-16 mb-4 rounded-full"
+                         onerror="this.onerror=null; this.src='https://placehold.co/80x80/ffffff/000000?text=Git';">
+                    <h3 class="text-xl font-semibold text-white">Git</h3>
+                </div>
+            </div>
+        </section>
+
+        
+        <!-- ======================= --><!-- PROJECTS SECTION        --><!-- ======================= --><section id="projects" class="py-24 lg:py-32 fade-in-section">
+            <div class="text-center">
+                <span class="text-sky-400 font-semibold text-lg">My Work</span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-white mt-4 mb-16">Selected Projects</h2>
+            </div>
+            
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                
+                <!-- Project Card 1 --><div class="glass-card rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 transform hover:-translate-y-2 hover:shadow-sky-800/40">
+                    <img src="https://placehold.co/600x400/1e293b/f472b6?text=Recipe+Book+App" alt="Project 1 Screenshot" class="w-full h-60 object-cover"
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/f472b6?text=Project+1';">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white mb-3">Recipe Book</h3>
+                        <p class="text-slate-300 mb-6">
+                            A dynamic recipe book built with JavaScript. Users can browse, search, and add their own recipes.
+                        </p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-sky-400 hover:text-sky-300 font-medium flex items-center" target="_blank" rel="noopener noreferrer">
+                                <i data-lucide="github" class="w-5 h-5 mr-2"></i>
+                                GitHub
+                            </a>
+                            <a href="#" class="text-slate-300 hover:text-white font-medium flex items-center" target="_blank" rel="noopener noreferrer">
+                                <i data-lucide="external-link" class="w-5 h-5 mr-2"></i>
+                                Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <!-- Project Card 2 --><div class="glass-card rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 transform hover:-translate-y-2 hover:shadow-indigo-800/40">
+                    <img src="https://placehold.co/600x400/1e293b/a78bfa?text=Interactive+Quiz" alt="Project 2 Screenshot" class="w-full h-60 object-cover"
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/a78bfa?text=Project+2';">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white mb-3">Interactive Quiz</h3>
+                        <p class="text-slate-300 mb-6">
+                            A fun, interactive quiz template. This one is Harry Potter themed, built with HTML, CSS, and vanilla JS.
+                        </p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-sky-400 hover:text-sky-300 font-medium flex items-center" target="_blank" rel="noopener noreferrer">
+                                <i data-lucide="github" class="w-5 h-5 mr-2"></i>
+                                GitHub
+                            </a>
+                            <a href="#" class="text-slate-300 hover:text-white font-medium flex items-center" target="_blank" rel="noopener noreferrer">
+                                <i data-lucide="external-link" class="w-5 h-5 mr-2"></i>
+                                Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <!-- Project Card 3 --><div class="glass-card rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 transform hover:-translate-y-2 hover:shadow-sky-800/40">
+                    <img src="https://placehold.co/600x400/1e293b/38bdf8?text=Basic+Calculator" alt="Project 3 Screenshot" class="w-full h-60 object-cover"
+                         onerror="this.onerror=null; this.src='httpsS://placehold.co/600x400/1e293b/38bdf8?text=Project+3';">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white mb-3">Basic Calculator</h3>
+                        <p class="text-slate-300 mb-6">
+                            A sleek, functional calculator. One of my first projects focusing on JavaScript logic and DOM manipulation.
+                        </p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-sky-400 hover:text-sky-300 font-medium flex items-center" target="_blank" rel="noopener noreferrer">
+                                <i data-lucide="github" class="w-5 h-5 mr-2"></i>
+                                GitHub
+                            </a>
+                            <a href="#" class="text-slate-300 hover:text-white font-medium flex items-center" target="_blank" rel="noopener noreferrer">
+                                <i data-lucide="external-link" class="w-5 h-5 mr-2"></i>
+                                Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                
+            </div>
+        </section>
+
+        
+        <!-- ======================= --><!-- TESTIMONIALS SECTION    --><!-- ======================= --><section id="testimonials" class="py-24 lg:py-32 fade-in-section">
+            <div class="text-center">
+                <span class="text-sky-400 font-semibold text-lg">Social Proof</span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-white mt-4 mb-16">What My Clients Say</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Testimonial 1: Paraas Grover --><div class="glass-card p-8 rounded-2xl">
+                    <div class="flex items-center mb-6">
+                        <!-- You can find an image of Paraas Grover or Unified Mentor logo and link it here --><img src="httpsS://placehold.co/50x50/ffffff/000000?text=PG" alt="Paraas Grover" class="w-14 h-14 rounded-full"
+                             onerror="this.onerror=null; this.src='httpsS://placehold.co/50x50/ffffff/000000?text=PG';">
+                        <div class="ml-4">
+                            <h4 class="text-lg font-bold text-white">Paraas Grover</h4>
+                            <span class="text-sm text-slate-400">Founder – Unified Mentor</span>
+                        </div>
+                    </div>
+                    <p class="text-lg text-slate-300 italic">
+                        "Congratulations Devanshi! We're proud to see your growth during the internship at Unified Mentor. Wishing you continued success in your web development journey!"
+                    </p>
+                </div>
+                
+                
+                <!-- Testimonial 2: Unified Mentor --><div class="glass-card p-8 rounded-2xl">
+                    <div class="flex items-center mb-6">
+                        <img src="httpsS://placehold.co/50x50/ffffff/000000?text=UM" alt="Unified Mentor" class="w-14 h-14 rounded-full"
+                             onerror="this.onerror=null; this.src='httpsS://placehold.co/50x50/ffffff/000000?text=UM';">
+                        <div class="ml-4">
+                            <h4 class="text-lg font-bold text-white">Unified Mentor</h4>
+                            <span class="text-sm text-slate-400">Official Page</span>
+                        </div>
+                    </div>
+                    <p class="text-lg text-slate-300 italic">
+                        "Thank you for sharing your journey with such honesty and grace. We're glad to hear that your internship with us contributed meaningfully to your growth in web development and team collaboration. Your dedication and feedback are truly appreciated, it's insights like these that help us improve and ensure a better experience for future learners."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        
+        <!-- ======================= --><!-- CONTACT SECTION         --><!-- ======================= --><section id="contact" class="py-24 lg:py-40 text-center fade-in-section">
+            <span class="text-sky-400 font-semibold text-lg">What's Next?</span>
+            <h2 class="text-5xl md:text-6xl font-bold text-white mt-4 mb-8">
+                Get In Touch
+            </h2>
+            <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-12">
+                I'm currently available for freelance opportunities and passionate projects. Have an idea you'd like to discuss? Send me an email!
+            </p>
+            <a href="#" id="contact-hello-btn" class="bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-bold text-xl px-12 py-5 rounded-lg shadow-lg hover:from-sky-600 hover:to-indigo-600 transition-all duration-300 transform hover:scale-105">
+                Say Hello
+            </a>
+        </section>
+
+    </main>
+
+    
+    <!-- ======================= --><!-- FOOTER                  --><!-- ======================= --><footer class="border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+            <p class="text-slate-400 mb-4 md:mb-0">
+                &copy; <span id="current-year">2025</span> Devanshi Chaudhary. All Rights Reserved.
+            </p>
+            <div class="flex items-center space-x-6">
+                <a href="https://github.com/devanshi-chaudhary-git" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white transition-colors duration-300" title="GitHub">
+                    <i data-lucide="github" class="w-6 h-6"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/devanshi-chaudhary-b9b56b20a/" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white transition-colors duration-300" title="LinkedIn">
+                    <i data-lucide="linkedin" class="w-6 h-6"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================= -->
+    <!-- AI CONTACT MODAL        -->
+    <!-- ======================= -->
+    <div id="ai-contact-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-70 backdrop-blur-sm opacity-0 pointer-events-none">
+        <div id="modal-content" class="glass-card w-full max-w-lg p-6 rounded-2xl shadow-2xl transform scale-95">
+            <!-- Modal Header -->
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-2xl font-bold text-white">AI Contact Assistant</h3>
+                <button id="modal-close-btn" class="text-slate-400 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <!-- Modal Body -->
+            <div>
+                <label for="ai-prompt-input" class="block text-sm font-medium text-slate-300 mb-2">What project do you need help with? (e.g., "Need a MERN stack e-commerce site")</label>
+                <textarea id="ai-prompt-input" rows="3" class="w-full p-3 rounded-lg bg-slate-800 border border-slate-700 text-white focus:ring-2 focus:ring-sky-500 focus:outline-none" placeholder="Your idea..."></textarea>
+                
+                <button id="ai-draft-btn" class="w-full mt-4 bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-semibold py-3 px-6 rounded-lg shadow-lg hover:from-sky-600 hover:to-indigo-600 transition-all duration-300 flex items-center justify-center">
+                    <span id="draft-btn-text">✨ Draft Professional Email</span>
+                    <span id="draft-loader" class="hidden">
+                        <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                    </span>
+                </button>
+                
+                <label for="ai-draft-output" class="block text-sm font-medium text-slate-300 mt-6 mb-2">AI-Generated Draft:</label>
+                <textarea id="ai-draft-output" rows="6" class="w-full p-3 rounded-lg bg-slate-900 border border-slate-700 text-slate-300" readonly placeholder="Your professional email will appear here..."></textarea>
+                
+                <div class="flex items-center justify-between mt-4 space-x-4">
+                    <button id="copy-btn" class="flex-1 bg-slate-700 text-white font-medium py-2.5 px-4 rounded-lg hover:bg-slate-600 transition-colors duration-300 flex items-center justify-center">
+                        <i data-lucide="clipboard" class="w-4 h-4 mr-2"></i>
+                        <span>Copy Draft</span>
+                    </button>
+                    <a id="send-email-link" href="mailto:devanshichaudhary4162@gmail.com?subject=Project Inquiry" class="flex-1 text-center bg-green-600 text-white font-medium py-2.5 px-4 rounded-lg hover:bg-green-500 transition-colors duration-300">
+                        Send Email
+                    </a>
+                </div>
+                <p id="copy-success" class="text-sm text-green-400 mt-2 text-center hidden">Copied!</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ======================= --><!-- JAVASCRIPT              --><!-- ======================= --><script>
+        // --- Lucide Icons ---
+        // This function call replaces all `data-lucide` attributes with SVG icons
+        lucide.createIcons();
+
+        // --- Sticky Nav on Scroll ---
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('nav-scrolled');
+            } else {
+                header.classList.remove('nav-scrolled');
+            }
+        });
+
+        // --- Mobile Menu Toggle ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        const toggleMenu = () => {
+            mobileMenu.classList.toggle('menu-open');
+            menuIconOpen.classList.toggle('hidden');
+            menuIconClose.classList.toggle('hidden');
+            // Prevent body from scrolling when menu is open
+            document.body.style.overflow = mobileMenu.classList.contains('menu-open') ? 'hidden' : '';
+        };
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        
+        // Close menu when a link is clicked
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                // Only close menu if it's a scroll link
+                const href = link.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    if (mobileMenu.classList.contains('menu-open')) {
+                        toggleMenu();
+                    }
+                }
+                // If it's the "Hire Me" button, the modal logic will handle e.preventDefault()
+            });
+        });
+
+
+        // --- Scroll Reveal Animation ---
+        const sections = document.querySelectorAll('.fade-in-section');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    // Optional: unobserve after it's visible so it doesn't re-animate
+                    // observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1 // Trigger when 10% of the section is visible
+        });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+
+        // --- Smooth Scrolling for Nav Links ---
+        // Selects all <a> tags with an href starting with '#' BUT NOT just '#'
+        document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                
+                if (!targetId) return; // Should not happen, but good safety check
+
+                const targetElement = document.querySelector(targetId);
+                
+                if(targetElement) {
+                    // We calculate the offset based on the header's height
+                    const headerOffset = document.getElementById('main-header').offsetHeight;
+                    const elementPosition = targetElement.getBoundingClientRect().top + window.scrollY;
+                    const offsetPosition = elementPosition - headerOffset;
+        
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth"
+                    });
+                }
+            });
+        });
+
+        // --- Update Copyright Year ---
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // --- AI Contact Modal Logic ---
+        const modal = document.getElementById('ai-contact-modal');
+        const modalContent = document.getElementById('modal-content');
+        const closeModalBtn = document.getElementById('modal-close-btn');
+        
+        // All buttons that open the modal
+        const openModalBtns = [
+            document.getElementById('hire-me-btn'),
+            document.getElementById('mobile-hire-me-btn'),
+            document.getElementById('get-in-touch-btn'),
+            document.getElementById('about-email-btn'),
+            document.getElementById('contact-hello-btn')
+        ];
+        
+        const aiPromptInput = document.getElementById('ai-prompt-input');
+        const aiDraftBtn = document.getElementById('ai-draft-btn');
+        const draftBtnText = document.getElementById('draft-btn-text');
+        const draftLoader = document.getElementById('draft-loader');
+        const aiDraftOutput = document.getElementById('ai-draft-output');
+        const copyBtn = document.getElementById('copy-btn');
+        const copySuccess = document.getElementById('copy-success');
+        const sendEmailLink = document.getElementById('send-email-link');
+
+        const openModal = (e) => {
+            e.preventDefault(); // Prevent default anchor behavior
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modalContent.classList.remove('scale-95');
+        };
+
+        const closeModal = () => {
+            modalContent.classList.add('scale-95');
+            modal.classList.add('opacity-0');
+            setTimeout(() => {
+                modal.classList.add('pointer-events-none');
+            }, 300); // Wait for transition
+        };
+
+        openModalBtns.forEach(btn => {
+            if (btn) {
+                btn.addEventListener('click', openModal);
+            }
+        });
+        
+        closeModalBtn.addEventListener('click', closeModal);
+        // Close modal if clicking on the background overlay
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Handle AI Draft Button Click
+        aiDraftBtn.addEventListener('click', async () => {
+            const userPrompt = aiPromptInput.value;
+            if (!userPrompt) {
+                aiDraftOutput.value = "Please enter your project idea first.";
+                return;
+            }
+
+            // Show loader
+            draftBtnText.classList.add('hidden');
+            draftLoader.classList.remove('hidden');
+            aiDraftBtn.disabled = true;
+            aiDraftOutput.value = "AI is drafting your email, please wait...";
+
+            try {
+                const systemPrompt = `You are a professional assistant. A potential client wants to hire Devanshi, a freelance MERN stack developer. The client's initial thought is: "${userPrompt}". Your task is to draft a polite, professional, and concise first-contact email *from the client to Devanshi*. The email should clearly state their need and ask about her availability or for a consultation. Keep it under 100 words. Start with 'Hi Devanshi,' and end with a placeholder for the client's name (e.g., 'Best regards, [Your Name]').`;
+                
+                const draftText = await callGeminiAPI(systemPrompt, userPrompt);
+                
+                aiDraftOutput.value = draftText;
+                
+                // Update send email link
+                const emailBody = encodeURIComponent(draftText);
+                sendEmailLink.href = `mailto:devanshichaudhary4162@gmail.com?subject=Project Inquiry&body=${emailBody}`;
+
+            } catch (error) {
+                console.error("Gemini API Error:", error);
+                aiDraftOutput.value = "Sorry, an error occurred while drafting the email. Please try again.";
+            } finally {
+                // Hide loader
+                draftBtnText.classList.remove('hidden');
+                draftLoader.classList.add('hidden');
+                aiDraftBtn.disabled = false;
+            }
+        });
+
+        // Call Gemini API Function
+        async function callGeminiAPI(systemPrompt, userQuery) {
+            const apiKey = ""; // API key is handled by the environment
+            const apiUrl = `https://generativelightlanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            let response;
+            let retries = 3;
+            let delay = 1000;
+
+            for (let i = 0; i < retries; i++) {
+                try {
+                    response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        const result = await response.json();
+                        const candidate = result.candidates?.[0];
+                        if (candidate && candidate.content?.parts?.[0]?.text) {
+                            return candidate.content.parts[0].text;
+                        } else {
+                            throw new Error("Invalid API response structure");
+                        }
+                    } else if (response.status === 429) {
+                        // Throttling, wait and retry
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        delay *= 2; // Exponential backoff
+                    } else {
+                        throw new Error(`API request failed with status ${response.status}`);
+                    }
+                } catch (error) {
+                    if (i === retries - 1) {
+                        throw error;
+                    }
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+            throw new Error("API request failed after retries.");
+        }
+
+        // Copy to Clipboard
+        copyBtn.addEventListener('click', () => {
+            // We use this method because navigator.clipboard can be restricted in iframes
+            const textToCopy = aiDraftOutput.value;
+            if (!textToCopy) return;
+
+            const textArea = document.createElement('textarea');
+            textArea.value = textToCopy;
+            textArea.style.position = 'fixed'; // Avoid scrolling
+            textArea.style.top = '0';
+            textArea.style.left = '0';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                document.execCommand('copy');
+                copySuccess.classList.remove('hidden');
+                setTimeout(() => {
+                    copySuccess.classList.add('hidden');
+                }, 2000);
+            } catch (err) {
+                console.error('Fallback: Oops, unable to copy', err);
+            }
+
+            document.body.removeChild(textArea);
+        });
+
+    </script>
+</body>
+</html>
